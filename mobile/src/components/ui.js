@@ -19,11 +19,11 @@ export function Button({ title, onPress, variant = 'primary', loading, disabled,
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={primary ? '#000' : colors.orange} />
+        <ActivityIndicator color={primary ? colors.onPrimary : colors.primary} />
       ) : (
         <View style={styles.row}>
-          {icon ? <Ionicons name={icon} size={18} color={primary ? '#000' : colors.orange} style={{ marginRight: 6 }} /> : null}
-          <Text style={[styles.buttonText, { color: primary ? '#000' : colors.orange }]}>{title}</Text>
+          {icon ? <Ionicons name={icon} size={18} color={primary ? colors.onPrimary : colors.primary} style={{ marginRight: 6 }} /> : null}
+          <Text style={[styles.buttonText, { color: primary ? colors.onPrimary : colors.primary }]}>{title}</Text>
         </View>
       )}
     </Pressable>
@@ -55,7 +55,7 @@ export function EmptyState({ icon = 'basket-outline', title, body, children }) {
   return (
     <View style={styles.empty}>
       <View style={styles.emptyIcon}>
-        <Ionicons name={icon} size={30} color={colors.orange} />
+        <Ionicons name={icon} size={30} color={colors.primary} />
       </View>
       <Text style={styles.emptyTitle}>{title}</Text>
       {body ? <Text style={styles.emptyBody}>{body}</Text> : null}
@@ -67,7 +67,7 @@ export function EmptyState({ icon = 'basket-outline', title, body, children }) {
 export function Loading() {
   return (
     <View style={styles.empty}>
-      <ActivityIndicator color={colors.orange} />
+      <ActivityIndicator color={colors.primary} />
     </View>
   );
 }
@@ -85,8 +85,8 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg, padding: spacing.lg },
   row: { flexDirection: 'row', alignItems: 'center' },
   button: { height: 48, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center', paddingHorizontal: spacing.lg },
-  buttonPrimary: { backgroundColor: colors.orange },
-  buttonGhost: { borderWidth: 1, borderColor: colors.orange },
+  buttonPrimary: { backgroundColor: colors.primary },
+  buttonGhost: { borderWidth: 1, borderColor: colors.primary },
   buttonText: { fontSize: 15, fontWeight: '700' },
   input: {
     backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1, borderRadius: radius.md,
@@ -98,7 +98,7 @@ const styles = StyleSheet.create({
   },
   searchInput: { flex: 1, color: colors.text, fontSize: 14 },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: spacing.xl, gap: spacing.sm },
-  emptyIcon: { width: 64, height: 64, borderRadius: 32, backgroundColor: colors.orangeSoft, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.sm },
+  emptyIcon: { width: 64, height: 64, borderRadius: 32, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center', marginBottom: spacing.sm },
   emptyTitle: { color: colors.text, fontSize: 17, fontWeight: '700', textAlign: 'center' },
   emptyBody: { color: colors.muted, fontSize: 14, textAlign: 'center', lineHeight: 20 },
 });

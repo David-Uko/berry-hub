@@ -17,7 +17,7 @@ export default function More() {
         <View style={ui.card}>
           <Text style={ui.h2}>{profile?.display_name ?? 'Your account'}</Text>
           <Text style={ui.muted}>{session.user.email}</Text>
-          {profile?.role && profile.role !== 'buyer' ? <Text style={[ui.muted, { color: colors.orange, marginTop: 4 }]}>{profile.role}</Text> : null}
+          {profile?.role && profile.role !== 'buyer' ? <Text style={[ui.muted, { color: colors.primary, marginTop: 4 }]}>{profile.role}</Text> : null}
         </View>
       ) : (
         <View style={[ui.card, { gap: spacing.md }]}>

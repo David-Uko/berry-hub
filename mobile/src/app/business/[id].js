@@ -117,7 +117,7 @@ export default function BusinessProfile() {
           headerRight: () => (
             <View style={{ flexDirection: 'row', gap: 16 }}>
               <Pressable onPress={toggleSave} hitSlop={10}>
-                <Ionicons name={saved ? 'heart' : 'heart-outline'} size={22} color={saved ? colors.orange : colors.text} />
+                <Ionicons name={saved ? 'heart' : 'heart-outline'} size={22} color={saved ? colors.primary : colors.text} />
               </Pressable>
               <Pressable onPress={report} hitSlop={10}>
                 <Ionicons name="flag-outline" size={20} color={colors.text} />
@@ -128,7 +128,7 @@ export default function BusinessProfile() {
       />
       <ScrollView style={{ backgroundColor: colors.bg }} contentContainerStyle={{ paddingBottom: 48 }}>
         <View style={styles.cover}>
-          {business.cover_url ? <Image source={{ uri: business.cover_url }} style={StyleSheet.absoluteFill} /> : <Ionicons name="leaf" size={40} color={colors.orange} />}
+          {business.cover_url ? <Image source={{ uri: business.cover_url }} style={StyleSheet.absoluteFill} /> : <Ionicons name="leaf" size={40} color={colors.primary} />}
         </View>
 
         <View style={{ padding: spacing.lg, gap: spacing.lg }}>
@@ -140,7 +140,7 @@ export default function BusinessProfile() {
           <View style={styles.actions}>
             {actions.map((a) => (
               <Pressable key={a.label} onPress={a.onPress} disabled={starting} style={({ pressed }) => [styles.action, pressed && { opacity: 0.7 }]}>
-                <Ionicons name={a.icon} size={20} color={colors.orange} />
+                <Ionicons name={a.icon} size={20} color={colors.primary} />
                 <Text style={styles.actionText}>{a.label}</Text>
               </Pressable>
             ))}
@@ -164,9 +164,9 @@ export default function BusinessProfile() {
             <Text style={styles.sectionLabel}>Products</Text>
             {products.length === 0 ? <Text style={ui.muted}>No products listed yet.</Text> : null}
             {products.map((p) => (
-              <View key={p.id} style={[ui.card, styles.product, p.id === productId && { borderColor: colors.orange }]}>
+              <View key={p.id} style={[ui.card, styles.product, p.id === productId && { borderColor: colors.primary }]}>
                 <View style={styles.thumb}>
-                  {p.image_urls?.[0] ? <Image source={{ uri: p.image_urls[0] }} style={StyleSheet.absoluteFill} /> : <Ionicons name="leaf-outline" size={20} color={colors.muted} />}
+                  {p.image_urls?.[0] ? <Image source={{ uri: p.image_urls[0] }} style={StyleSheet.absoluteFill} /> : <Ionicons name="leaf-outline" size={20} color={colors.accent} />}
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.productName}>{p.name}</Text>
@@ -196,6 +196,6 @@ const styles = StyleSheet.create({
   product: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   thumb: { width: 52, height: 52, borderRadius: radius.sm, backgroundColor: colors.cardAlt, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   productName: { color: colors.text, fontWeight: '600', fontSize: 15 },
-  price: { color: colors.orange, fontWeight: '700', fontSize: 14 },
-  ask: { color: colors.orange, fontWeight: '700' },
+  price: { color: colors.primary, fontWeight: '700', fontSize: 14 },
+  ask: { color: colors.primary, fontWeight: '700' },
 });

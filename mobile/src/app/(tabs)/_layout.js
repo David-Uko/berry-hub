@@ -1,7 +1,10 @@
 import { Tabs } from 'expo-router/js-tabs';
 import { Ionicons } from '@expo/vector-icons';
-import { Text } from 'react-native';
+import { Image } from 'react-native';
 import { colors } from '../../lib/theme';
+
+// The full logo is 1534 x 412 pixels, so at 32 high it is about 119 wide.
+const LOGO = { source: require('../../../assets/images/berryhub-logo-full.png'), width: 119, height: 32 };
 
 const tab = (title, icon) => ({
   title,
@@ -16,7 +19,7 @@ export default function TabsLayout() {
         headerTintColor: colors.text,
         headerTitleAlign: 'left',
         tabBarStyle: { backgroundColor: colors.bg, borderTopColor: colors.border },
-        tabBarActiveTintColor: colors.orange,
+        tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.muted,
         sceneStyle: { backgroundColor: colors.bg },
       }}
@@ -26,7 +29,12 @@ export default function TabsLayout() {
         options={{
           ...tab('Catalog', 'basket'),
           headerTitle: () => (
-            <Text style={{ color: colors.orange, fontSize: 22, fontWeight: '800', fontFamily: 'serif' }}>BerryHub</Text>
+            <Image
+              source={LOGO.source}
+              style={{ width: LOGO.width, height: LOGO.height }}
+              resizeMode="contain"
+              accessibilityLabel="Berry Hub"
+            />
           ),
         }}
       />

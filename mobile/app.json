@@ -4,23 +4,21 @@
     "slug": "berry-hub",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "dark",
+    "icon": "./assets/images/berryhub-icon.png",
+    "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "ca.berryhub.app"
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#0E0E0E",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/images/berryhub-icon.png"
       },
       "package": "ca.berryhub.app"
     },
     "web": {
-      "favicon": "./assets/favicon.png",
+      "favicon": "./assets/images/berryhub-icon.png",
       "output": "single"
     },
     "plugins": [
@@ -30,9 +28,18 @@
         {
           "locationWhenInUsePermission": "Berry Hub uses your location to show nearby farms and makers. You can also type a location instead."
         }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/berryhub-icon.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "backgroundColor": "#FFFFFF"
+        }
       ]
     ],
     "scheme": "berryhub",
-    "backgroundColor": "#0E0E0E"
+    "backgroundColor": "#FFFFFF"
   }
 }

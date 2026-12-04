@@ -65,12 +65,12 @@ export default function Sellers() {
     <View style={styles.container}>
       <SearchBar value={query} onChangeText={setQuery} placeholder="Search sellers or products..." />
       <View style={styles.row}>
-        <Ionicons name="location" size={14} color={colors.orange} />
+        <Ionicons name="location" size={14} color={colors.primary} />
         <Text style={styles.muted} numberOfLines={1}>Near {origin?.label ?? '...'}</Text>
         <View style={{ flex: 1 }} />
         {RADII.map((r) => (
           <Pressable key={r} onPress={() => setRadiusKm(r)} style={[styles.pill, radiusKm === r && styles.pillActive]}>
-            <Text style={[styles.pillText, radiusKm === r && { color: '#000' }]}>{r} km</Text>
+            <Text style={[styles.pillText, radiusKm === r && { color: colors.onPrimary }]}>{r} km</Text>
           </Pressable>
         ))}
       </View>
@@ -128,11 +128,11 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 6, marginVertical: spacing.md },
   muted: { color: colors.muted, fontSize: 13, flexShrink: 1 },
   pill: { paddingHorizontal: 10, height: 26, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, justifyContent: 'center' },
-  pillActive: { backgroundColor: colors.orange, borderColor: colors.orange },
+  pillActive: { backgroundColor: colors.primary, borderColor: colors.primary },
   pillText: { color: colors.text, fontSize: 12, fontWeight: '600' },
   card: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, backgroundColor: colors.card, borderColor: colors.border, borderWidth: 1, borderRadius: radius.md, padding: spacing.md, marginBottom: spacing.sm },
-  avatar: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.orangeSoft, alignItems: 'center', justifyContent: 'center' },
-  avatarText: { color: colors.orange, fontWeight: '800', fontSize: 18 },
+  avatar: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.primarySoft, alignItems: 'center', justifyContent: 'center' },
+  avatarText: { color: colors.primary, fontWeight: '800', fontSize: 18 },
   name: { color: colors.text, fontWeight: '700', fontSize: 15 },
-  distance: { color: colors.orange, fontWeight: '700', fontSize: 13 },
+  distance: { color: colors.primary, fontWeight: '700', fontSize: 13 },
 });
