@@ -109,8 +109,8 @@ export default function ChatScreen() {
           const mine = item.sender_id === me;
           return (
             <View style={[styles.bubble, mine ? styles.mine : styles.theirs]}>
-              <Text style={{ color: mine ? '#000' : colors.text, fontSize: 15 }}>{item.body}</Text>
-              <Text style={[styles.time, mine && { color: 'rgba(0,0,0,0.55)' }]}>
+              <Text style={{ color: mine ? colors.onPrimary : colors.text, fontSize: 15 }}>{item.body}</Text>
+              <Text style={[styles.time, mine && { color: 'rgba(255,255,255,0.8)' }]}>
                 {new Date(item.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
               </Text>
             </View>
@@ -128,7 +128,7 @@ export default function ChatScreen() {
           maxLength={4000}
         />
         <Pressable onPress={send} style={styles.send} disabled={!text.trim()}>
-          <Ionicons name="send" size={18} color="#000" />
+          <Ionicons name="send" size={18} color={colors.onPrimary} />
         </Pressable>
       </View>
     </KeyboardAvoidingView>
@@ -138,10 +138,10 @@ export default function ChatScreen() {
 const styles = StyleSheet.create({
   hint: { color: colors.muted, textAlign: 'center', marginTop: 40 },
   bubble: { maxWidth: '80%', paddingHorizontal: spacing.md, paddingVertical: spacing.sm, borderRadius: radius.lg },
-  mine: { alignSelf: 'flex-end', backgroundColor: colors.orange, borderBottomRightRadius: 4 },
+  mine: { alignSelf: 'flex-end', backgroundColor: colors.primary, borderBottomRightRadius: 4 },
   theirs: { alignSelf: 'flex-start', backgroundColor: colors.card, borderBottomLeftRadius: 4, borderWidth: 1, borderColor: colors.border },
   time: { color: colors.muted, fontSize: 10, marginTop: 2, alignSelf: 'flex-end' },
   composer: { flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm, padding: spacing.md, borderTopWidth: 1, borderTopColor: colors.border },
   input: { flex: 1, minHeight: 42, maxHeight: 120, backgroundColor: colors.card, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, color: colors.text, paddingHorizontal: spacing.md, paddingTop: 10, paddingBottom: 10, fontSize: 15 },
-  send: { width: 42, height: 42, borderRadius: 21, backgroundColor: colors.orange, alignItems: 'center', justifyContent: 'center' },
+  send: { width: 42, height: 42, borderRadius: 21, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
 });

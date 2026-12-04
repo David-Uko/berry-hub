@@ -85,7 +85,7 @@ export default function Catalog() {
       numColumns={2}
       columnWrapperStyle={{ gap: spacing.md }}
       ListHeaderComponent={header}
-      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.orange} />}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} />}
       ListEmptyComponent={
         <EmptyState
           title={query || category ? 'No matches yet' : 'No products listed yet'}
@@ -108,7 +108,7 @@ function ProductCard({ product }) {
       }}
     >
       <View style={styles.imageWrap}>
-        {image ? <Image source={{ uri: image }} style={styles.image} /> : <Ionicons name="leaf-outline" size={28} color={colors.muted} />}
+        {image ? <Image source={{ uri: image }} style={styles.image} /> : <Ionicons name="leaf-outline" size={28} color={colors.accent} />}
         {!product.in_stock ? <Text style={styles.badge}>Out of stock</Text> : null}
       </View>
       <View style={{ padding: spacing.sm, gap: 2 }}>
@@ -123,7 +123,7 @@ function ProductCard({ product }) {
 function Chip({ label, active, onPress, small }) {
   return (
     <Pressable onPress={onPress} style={[styles.chip, small && styles.chipSmall, active && styles.chipActive]}>
-      <Text style={[styles.chipText, small && { fontSize: 12 }, active && { color: '#000' }]}>{label}</Text>
+      <Text style={[styles.chipText, small && { fontSize: 12 }, active && { color: colors.onPrimary }]}>{label}</Text>
     </Pressable>
   );
 }
@@ -133,12 +133,12 @@ const styles = StyleSheet.create({
   card: { flex: 1, maxWidth: '50%', backgroundColor: colors.card, borderRadius: radius.md, borderWidth: 1, borderColor: colors.border, marginBottom: spacing.md, overflow: 'hidden' },
   imageWrap: { aspectRatio: 1, backgroundColor: colors.cardAlt, alignItems: 'center', justifyContent: 'center' },
   image: { width: '100%', height: '100%' },
-  badge: { position: 'absolute', top: 8, left: 8, backgroundColor: 'rgba(0,0,0,0.7)', color: colors.text, fontSize: 11, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6, overflow: 'hidden' },
+  badge: { position: 'absolute', top: 8, left: 8, backgroundColor: colors.text, color: colors.onPrimary, fontSize: 11, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6, overflow: 'hidden' },
   name: { color: colors.text, fontWeight: '600', fontSize: 14 },
-  price: { color: colors.orange, fontWeight: '700', fontSize: 14 },
+  price: { color: colors.primary, fontWeight: '700', fontSize: 14 },
   seller: { color: colors.muted, fontSize: 12 },
   chip: { paddingHorizontal: 14, height: 34, borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.card, justifyContent: 'center' },
   chipSmall: { height: 28, paddingHorizontal: 10 },
-  chipActive: { backgroundColor: colors.orange, borderColor: colors.orange },
+  chipActive: { backgroundColor: colors.primary, borderColor: colors.primary },
   chipText: { color: colors.text, fontSize: 13, fontWeight: '600' },
 });

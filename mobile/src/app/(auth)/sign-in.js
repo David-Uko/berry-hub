@@ -30,8 +30,8 @@ export default function SignIn() {
       <Button title="Sign in" onPress={onSubmit} loading={loading} disabled={!email || !password} />
       {error ? <Text style={ui.error}>{error}</Text> : null}
       <View style={{ marginTop: 20, gap: 14 }}>
-        <Link href="/forgot-password" style={{ color: colors.orange }}>Forgot your password?</Link>
-        <Link href="/sign-up" style={{ color: colors.orange }}>New to Berry Hub? Create an account</Link>
+        <Link href="/forgot-password" style={{ color: colors.primary }}>Forgot your password?</Link>
+        <Link href="/sign-up" style={{ color: colors.primary }}>New to Berry Hub? Create an account</Link>
       </View>
     </Screen>
   );
