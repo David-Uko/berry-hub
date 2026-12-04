@@ -68,6 +68,7 @@ White backgrounds with shades of green.
 - Security is enforced with **Row Level Security** in Postgres, not by hiding buttons. RLS helper functions live in the `private` schema.
 - Any schema change = a new file in `supabase/migrations/`, then run Supabase's security advisor.
 - Expo changes between versions: check the docs for SDK 58 rather than relying on memory. Read `mobile/AGENTS.md`.
+- **npm audit (2026-12-04):** cross-spawn updated to 7.1.2 (critical, fixed). Still open: minimatch (moderate), inside Expo's own `@expo/fingerprint` build tool, which runs only on the computer and is not in the phone app; no safe fix yet, so wait for an Expo update and recheck in Phase 11. **Never run `npm audit fix --force`**: it would downgrade Expo SDK 58 to SDK 52 and break the project.
 
 ## Current database (built and tested)
 profiles (role buyer/seller/admin), categories, businesses (status pending/active/paused/rejected; PostGIS location), business_members, products, saved_businesses, blocks, conversations, messages (realtime), reports, analytics_events (server-only). Storage buckets: business-media, avatars. RPC: `nearby_businesses(lat, lng, radius_km, category_slug, search)`.
